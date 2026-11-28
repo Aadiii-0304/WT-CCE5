@@ -105,11 +105,6 @@ class Router {
         this.navigateTo(href);
       }
     });
-
-    // Run initial route resolution on DOM load
-    window.addEventListener('DOMContentLoaded', () => {
-      this.resolveCurrentRoute();
-    });
   }
 
   /**
@@ -158,8 +153,17 @@ class Router {
       if (!path.startsWith('/')) path = '/' + path;
     }
 
-    // Handle base path normalization (e.g., if hosted in subfolder)
-    if (!path || path === '' || path === '/index.html') {
+    // Handle base path normalization (e.g., index.html, file:// paths, or subfolder root)
+    if (
+      !path ||
+      path === '' ||
+      path === '/index.html' ||
+      path.endsWith('/index.html') ||
+      path === '/WT%20CCE5' ||
+      path === '/WT%20CCE5/' ||
+      path === '/WT CCE5' ||
+      path === '/WT CCE5/'
+    ) {
       path = '/';
     }
 

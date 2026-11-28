@@ -40,6 +40,11 @@ class App {
 
     this.initUIListeners();
     this.registerRoutes();
+
+    // Resolve the initial route only after all SPA routes are registered
+    if (window.router) {
+      window.router.resolveCurrentRoute();
+    }
   }
 
   /**
